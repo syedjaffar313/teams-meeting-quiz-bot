@@ -1,0 +1,16 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "MicrosoftAppId": "<your-bot-app-id>",
+    "MicrosoftAppPassword": "<your-bot-app-secret>",
+    "MicrosoftAppTenantId": "<your-tenant-id>",
+    "AzureOpenAIEndpoint": "https://<your-resource>.openai.azure.com/",
+    "AzureOpenAIKey": "<your-azure-openai-key>",
+    "AzureOpenAIDeployment": "gpt-4o",
+    "AzureOpenAIApiVersion": "2024-06-01",
+    "AzureStorageConnectionString": "<your-storage-connection-string>",
+    "BlobContainerName": "meeting-decks"
+  }
+}

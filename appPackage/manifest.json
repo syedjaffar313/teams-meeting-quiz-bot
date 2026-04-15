@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "{{MicrosoftAppId}}",
+  "developer": {
+    "name": "Meeting Quiz Bot",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Meeting Quiz Bot",
+    "full": "Meeting Quiz Bot — Auto-generate quizzes from transcripts & decks"
+  },
+  "description": {
+    "short": "Generates quiz questions from meeting transcripts and presentation decks.",
+    "full": "Upload PowerPoint decks before a meeting. When the meeting ends, the bot automatically fetches the transcript, combines it with the deck content, and sends an interactive quiz via Adaptive Card."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#5B5FC7",
+  "bots": [
+    {
+      "botId": "{{MicrosoftAppId}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": true,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal", "team", "groupChat"],
+          "commands": [
+            { "title": "help", "description": "Show usage instructions" },
+            { "title": "list decks", "description": "List uploaded presentation decks" },
+            { "title": "generate quiz", "description": "Generate a quiz from stored decks" }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": [],
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "OnlineMeeting.ReadBasic.Chat",
+          "type": "Delegated"
+        },
+        {
+          "name": "OnlineMeetingTranscript.Read.Chat",
+          "type": "Delegated"
+        }
+      ]
+    }
+  }
+}
