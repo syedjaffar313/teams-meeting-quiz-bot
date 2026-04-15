@@ -12,10 +12,11 @@ from config import Config
 
 logging.basicConfig(level=logging.INFO, stream=sys.stdout)
 
-# Bot adapter setup
+# Bot adapter setup (SingleTenant)
 settings = BotFrameworkAdapterSettings(
     app_id=Config.APP_ID,
     app_password=Config.APP_PASSWORD,
+    channel_auth_tenant=Config.APP_TENANT_ID,
 )
 adapter = BotFrameworkAdapter(settings)
 
