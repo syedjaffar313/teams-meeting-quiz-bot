@@ -1,6 +1,7 @@
 import io
 import json
 import logging
+from azure.identity import DefaultAzureCredential
 from azure.storage.blob import ContainerClient
 from config import Config
 
@@ -16,10 +17,12 @@ class DeckStorage:
     """
 
     def __init__(self):
-        if Config.AZURE_STORAGE_CONNECTION_STRING:
-            self._container = ContainerClient.from_connection_string(
-                conn_str=Config.AZURE_STORAGE_CONNECTION_STRING,
+        if Config.AZURE_STORAGE_ACCOUNT_URL:
+            credential = DefaultAzureCredential()
+            self._container = ContainerClient(
+                account_url=Config.AZURE_STORAGE_ACCOUNT_URL,
                 container_name=Config.BLOB_CONTAINER_NAME,
+                credential=credential,
             )
             # Ensure the container exists
             try:

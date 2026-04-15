@@ -1,5 +1,6 @@
 import json
 import logging
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import AsyncAzureOpenAI
 from config import Config
 
@@ -30,9 +31,13 @@ Example output:
 
 class QuestionGenerator:
     def __init__(self):
+        credential = DefaultAzureCredential()
+        token_provider = get_bearer_token_provider(
+            credential, "https://cognitiveservices.azure.com/.default"
+        )
         self._client = AsyncAzureOpenAI(
             azure_endpoint=Config.AZURE_OPENAI_ENDPOINT,
-            api_key=Config.AZURE_OPENAI_KEY,
+            azure_ad_token_provider=token_provider,
             api_version=Config.AZURE_OPENAI_API_VERSION,
         )
 

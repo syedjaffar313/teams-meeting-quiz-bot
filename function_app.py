@@ -1,5 +1,6 @@
 import logging
-import azure.functions as func
+import sys
+from aiohttp import web
 from botbuilder.core import (
     BotFrameworkAdapter,
     BotFrameworkAdapterSettings,
@@ -9,7 +10,7 @@ from botbuilder.schema import Activity
 from bot.meeting_bot import MeetingQuizBot
 from config import Config
 
-app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
+logging.basicConfig(level=logging.INFO, stream=sys.stdout)
 
 # Bot adapter setup
 settings = BotFrameworkAdapterSettings(
@@ -29,22 +30,29 @@ adapter.on_turn_error = on_error
 bot = MeetingQuizBot()
 
 
-@app.route(route="api/messages", methods=["POST"])
-async def messages(req: func.HttpRequest) -> func.HttpResponse:
+async def messages(req: web.Request) -> web.Response:
     """Main messaging endpoint for the Teams bot."""
     if "application/json" not in req.headers.get("Content-Type", ""):
-        return func.HttpResponse(status_code=415)
+        return web.Response(status=415)
 
-    body = req.get_json()
+    body = await req.json()
     activity = Activity().deserialize(body)
     auth_header = req.headers.get("Authorization", "")
 
     response = await adapter.process_activity(activity, auth_header, bot.on_turn)
 
     if response:
-        return func.HttpResponse(
-            body=response.body,
-            status_code=response.status,
-            headers={"Content-Type": "application/json"},
-        )
-    return func.HttpResponse(status_code=201)
+        return web.json_response(data=response.body, status=response.status)
+    return web.Response(status=201)
+
+
+async def health(req: web.Request) -> web.Response:
+    return web.Response(text="OK")
+
+
+app = web.Application()
+app.router.add_post("/api/messages", messages)
+app.router.add_get("/", health)
+
+if __name__ == "__main__":
+    web.run_app(app, host="0.0.0.0", port=Config.PORT)

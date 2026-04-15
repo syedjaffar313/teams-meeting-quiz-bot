@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
   "manifestVersion": "1.17",
   "version": "1.0.0",
-  "id": "{{MicrosoftAppId}}",
+  "id": "29ee3cce-30ad-4e04-8e15-94cab5f50025",
   "developer": {
     "name": "Meeting Quiz Bot",
     "websiteUrl": "https://example.com",
@@ -24,7 +24,7 @@
   "accentColor": "#5B5FC7",
   "bots": [
     {
-      "botId": "{{MicrosoftAppId}}",
+      "botId": "29ee3cce-30ad-4e04-8e15-94cab5f50025",
       "scopes": ["personal", "team", "groupChat"],
       "supportsFiles": true,
       "isNotificationOnly": false,
